@@ -1,38 +1,350 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  font-family: cursive;
+  background: linear-gradient(135deg, #f3d9e5, #c6bade);
+  color: #4a3267;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* HOME */
+.home {
   min-height: 100vh;
+  text-align: center;
+  padding: 40px;
+}
+
+.title {
+  color: #4a3267;
+  font-size: 40px;
+}
+
+/* CARD NAVIGATION */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  justify-content: center;
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.card {
+  background: #f7b9c4;
+  color: #4a3267;
+  height: 150px;
+  border-radius: 25px;
+  font-size: 40px;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  box-shadow: 0 10px 30px rgba(74, 50, 103, 0.3);
+  transition: transform 0.4s, box-shadow 0.4s;
 }
 
-.App-link {
-  color: #61dafb;
+.card p {
+  font-size: 18px;
 }
 
-@keyframes App-logo-spin {
+.card:hover {
+  transform: scale(1.15) rotate(3deg);
+  box-shadow: 0 15px 40px rgba(74, 50, 103, 0.5);
+}
+
+/* PAGES */
+.page {
+  text-align: center;
+  padding: 60px;
+}
+
+.soft-bg {
+  background: #f3d9e5;
+  min-height: 100vh;
+}
+
+/* TEXT */
+.glow {
+  animation: glow 2s infinite alternate;
+}
+
+.pulse {
+  animation: pulse 1.5s infinite;
+}
+
+/* BUTTON */
+.magic-btn {
+  background: #de638a;
+  color: #fff;
+  border: none;
+  padding: 18px 30px;
+  font-size: 20px;
+  border-radius: 40px;
+  cursor: pointer;
+  animation: float 3s infinite;
+}
+
+/* GALLERY */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 20px;
+  transition: transform 0.5s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.1);
+}
+
+/* MUSIC */
+.music {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+}
+
+.music button {
+  background: #4a3267;
+  color: #fff;
+  border-radius: 50%;
+  border: none;
+  padding: 12px;
+  font-size: 18px;
+}
+
+/* ANIMATIONS */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.delay1 { animation-delay: 0.5s; }
+.delay2 { animation-delay: 1s; }
+.delay3 { animation-delay: 1.5s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #de638a; }
+  to { text-shadow: 0 0 20px #de638a; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+
+
+
+
+/* GALLERY PAGE */
+.gallery-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3d9e5, #c6bade);
+}
+
+/* MAIN SCROLL CONTAINER */
+.scroll-gallery {
+  display: flex;
+  gap: 20px;
+  height: 500px;
+  overflow: hidden;
+  margin-top: 40px;
+  justify-content: center;
+}
+
+/* EACH COLUMN */
+.column {
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.column img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(74, 50, 103, 0.3);
+  transition: transform 0.4s;
+}
+
+.column img:hover {
+  transform: scale(1.1);
+}
+
+/* SCROLL ANIMATIONS */
+.scroll-down {
+  animation: scrollDown 12s linear infinite;
+}
+
+.scroll-up {
+  animation: scrollUp 12s linear infinite;
+}
+
+/* KEYFRAMES */
+@keyframes scrollDown {
+  0% {
+    transform: translateY(-400%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes scrollUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-400%);
+  }
+}
+
+
+
+
+/* MEMORIES PAGE VIDEO */
+.memories-page {
+  min-height: 100vh;
+}
+
+.memory-text {
+  font-size: 18px;
+  color: #4a3267;
+  margin-bottom: 30px;
+}
+
+/* VIDEO CONTAINER */
+.video-box {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  padding: 15px;
+  background: #f7b9c4;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(74, 50, 103, 0.4);
+  animation: float 4s ease-in-out infinite;
+}
+
+.video-box video {
+  width: 100%;
+  border-radius: 20px;
+  outline: none;
+}
+
+
+
+
+.video-box {
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: scale(0.9);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: scale(1);
   }
 }
+
+
+
+
+/* =========================
+   WISHES PAGE
+========================= */
+
+.wishes-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3d9e5, #f7b9c4);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wishes container */
+.wishes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 700px;
+  margin: 50px auto 0;
+}
+
+/* Wish card */
+.wish-card {
+  background: #c6bade;
+  color: #4a3267;
+  padding: 20px 25px;
+  border-radius: 30px;
+  font-size: 18px;
+  box-shadow: 0 15px 40px rgba(74, 50, 103, 0.35);
+  animation: slideUp 1s ease forwards;
+  opacity: 0;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+/* Hover effect */
+.wish-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 50px rgba(74, 50, 103, 0.5);
+}
+
+/* Animation delays */
+.delay1 { animation-delay: 0.3s; }
+.delay2 { animation-delay: 0.6s; }
+.delay3 { animation-delay: 0.9s; }
+.delay4 { animation-delay: 1.2s; }
+.delay5 { animation-delay: 1.5s; }
+
+/* Slide up animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   FALLING HEARTS
+========================= */
+
+.hearts span {
+  position: absolute;
+  top: -10%;
+  font-size: 22px;
+  animation: fall 8s linear infinite;
+  opacity: 0.8;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.hearts span:nth-child(3) { left: 50%; animation-delay: 4s; }
+.hearts span:nth-child(4) { left: 70%; animation-delay: 1s; }
+.hearts span:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}
+
